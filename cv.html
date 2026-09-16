@@ -4,61 +4,116 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Alper'in CV'si">
-  <title>CV | Kommandant</title>
+  <title>Özgeçmiş</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     .cv-wrap {
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 40px 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 60vh;
+      padding: 20px 24px;
     }
-    .coming-soon-card {
-      padding: 60px 40px;
-      text-align: center;
+    .cv-paper {
+      padding: 32px 40px;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      width: 100%;
-      max-width: 500px;
     }
-    .coming-soon-title {
-      font-size: 24px;
-      font-weight: 700;
+    .cv-header-corp {
+      text-align: center;
+      border-bottom: 1px solid var(--gl-border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .cv-name-corp {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--c-text-1);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .cv-contact-corp {
+      color: var(--c-text-2);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .cv-contact-corp a {
+      color: var(--c-text-2);
+      text-decoration: none;
+      transition: color var(--t-fast) var(--ease-smooth);
+    }
+    .cv-contact-corp a:hover {
       color: var(--c-text-1);
     }
-    .coming-soon-desc {
-      color: var(--c-text-3);
-      line-height: 1.6;
+    .cv-body-corp {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 40px;
     }
-    
-    /* Loading Animation */
-    .loader {
+    .cv-section-corp {
       display: flex;
-      gap: 12px;
-      margin-bottom: 8px;
+      flex-direction: column;
+      gap: 8px;
     }
-    .loader span {
-      width: 14px;
-      height: 14px;
-      background-color: var(--c-text-1);
-      border-radius: 50%;
-      animation: bounce 1.4s infinite ease-in-out both;
-      opacity: 0.8;
+    .cv-section-full {
+      grid-column: 1 / -1;
     }
-    .loader span:nth-child(1) { animation-delay: -0.32s; }
-    .loader span:nth-child(2) { animation-delay: -0.16s; }
+    .cv-title-corp {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--c-text-1);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--gl-border);
+    }
+    .cv-content-corp {
+      color: var(--c-text-2);
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    .cv-list-corp {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cv-list-corp li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .cv-list-corp li::before {
+      content: '■';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 8px;
+      color: var(--c-text-3);
+    }
+    .cv-list-corp strong {
+      color: var(--c-text-1);
+      font-weight: 600;
+    }
     
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
-      40% { transform: scale(1); opacity: 1; }
+    @media (max-width: 768px) {
+      .cv-body-corp {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .cv-paper {
+        padding: 24px 20px;
+      }
+      .cv-name-corp {
+        font-size: 26px;
+      }
     }
   </style>
 </head>
@@ -71,6 +126,7 @@
       <li><a href="index.html#about"   data-i18n="nav-about">Hakkımda</a></li>
       <li><a href="blog.html"          data-i18n="nav-blog">Blog</a></li>
       <li><a href="projects.html"      data-i18n="nav-projects">Projeler</a></li>
+      <li><a href="cv.html" class="active" data-i18n="nav-cv">Özgeçmiş</a></li>
     </ul>
     <div class="nav-controls">
       <button class="nav-burger" id="nav-burger" aria-label="Menü">
@@ -85,23 +141,75 @@
   <a href="index.html#about"   data-i18n="nav-about">Hakkımda</a>
   <a href="blog.html"          data-i18n="nav-blog">Blog</a>
   <a href="projects.html"      data-i18n="nav-projects">Projeler</a>
+  <a href="cv.html" class="active" data-i18n="nav-cv">Özgeçmiş</a>
 </div>
 
 <div class="page-head reveal">
-  <span class="s-label">Özgeçmiş</span>
-  <h1 class="s-title">CV</h1>
 </div>
 
 <div class="cv-wrap">
-  <div class="coming-soon-card gl-card reveal">
-    <div class="loader">
-      <span></span>
-      <span></span>
-      <span></span>
+  <div class="gl-card cv-paper reveal">
+    <div class="cv-header-corp">
+      <h1 class="cv-name-corp">Alper Müdar</h1>
+      <div class="cv-contact-corp">
+        <a href="mailto:alpermudar@gmail.com">alpermudar@gmail.com</a> • 
+        <a href="https://linkedin.com/in/Alper-Müdar" target="_blank" rel="noopener noreferrer">LinkedIn</a> • 
+        <a href="https://github.com/alpermdr" target="_blank" rel="noopener noreferrer">GitHub</a> • 
+        <span>Antalya, Türkiye</span>
+      </div>
     </div>
-    <div class="coming-soon-title">Yakında Güncellenecek</div>
-    <div class="coming-soon-desc">Bu sayfa şuanda güncellenmektedir...</div>
-    <a href="index.html" class="btn btn-glass" style="margin-top: 16px;">Ana Sayfaya Dön</a>
+    
+    <div class="cv-body-corp">
+      <div class="cv-section-corp cv-section-full">
+        <h2 class="cv-title-corp">Kariyer Özeti</h2>
+        <div class="cv-content-corp">
+          <p>Siber güvenlik ve yazılım geliştirme alanlarına tutkuyla bağlı, zafiyet araştırmaları ve yapay zeka (LLM) entegrasyonları üzerine aktif projeler üreten bağımsız araştırmacı. Linux sistem mimarisi, sızma testleri ve konteynerizasyon konularında pratik tecrübeye sahip. Açık kaynak güvenliğine katkıda bulunmayı ve yenilikçi yazılım çözümleri geliştirmeyi hedefliyor.</p>
+        </div>
+      </div>
+
+      <div class="cv-section-corp">
+        <h2 class="cv-title-corp">Başarılar ve Siber Güvenlik Deneyimi</h2>
+        <div class="cv-content-corp">
+          <ul class="cv-list-corp">
+            <li><strong>Zafiyet Keşfi:</strong> Linux işletim sisteminde sıfır gün (zero-day) zafiyeti tespit ederek CVE-2026-74570 kodlu zafiyeti literatüre kazandırdı.</li>
+            <li><strong>Uygulamalı Sızma Testleri:</strong> TryHackMe platformunda 74 oda (room) tamamlayarak ağ güvenliği, ayrıcalık yükseltme ve web zafiyetleri üzerine pratik yetkinlik sağladı. PortSwigger ve LabEx platformlarında aktif siber güvenlik laboratuvar çalışmaları yürütüyor.</li>
+            <li><strong>Yarışmalar:</strong> Bayraksende CTF yarışmasına katılım gösterdi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-section-corp">
+        <h2 class="cv-title-corp">Projeler</h2>
+        <div class="cv-content-corp">
+          <ul class="cv-list-corp">
+            <li><strong>Vexorph (Python):</strong> Yapay zeka (LLM) entegrasyonları ve orkestrasyonu sağlamak amacıyla geliştirilmiş kapsamlı platform.</li>
+            <li><strong>Hydra-Dragon-Antivirus-Linux:</strong> Linux sistemler için özelleştirilmiş, tehdit algılama ve sistem koruması odaklı antivirüs çözümü.</li>
+            <li><strong>vscode_mcp_python (Python):</strong> Hafif ve yüksek düzeyde optimize edilmiş bir Model Context Protocol (MCP) sunucu entegrasyonu.</li>
+            <li><strong>Wadidt (JavaScript):</strong> Günlük aktiviteleri takip etmek, kategorize etmek ve interaktif grafiklerle görselleştirmek için geliştirilmiş çevrimdışı (offline-ready) PWA (Progressive Web App).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-section-corp">
+        <h2 class="cv-title-corp">Teknik Yetkinlikler</h2>
+        <div class="cv-content-corp">
+          <ul class="cv-list-corp">
+            <li><strong>Programlama Dilleri:</strong> C, C++, C# (Orta Düzey), Python, JavaScript</li>
+            <li><strong>Siber Güvenlik:</strong> Sızma Testi Araçları, Zafiyet Analizi, CVE Araştırması, CTF</li>
+            <li><strong>Sistem ve Araçlar:</strong> Linux, Docker, Git, LLM Entegrasyonları</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-section-corp">
+        <h2 class="cv-title-corp">Eğitim</h2>
+        <div class="cv-content-corp">
+          <ul class="cv-list-corp">
+            <li><strong>Lise Eğitimi:</strong> Anadolu Lisesi (Devam Ediyor)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
