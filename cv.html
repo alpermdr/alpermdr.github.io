@@ -51,6 +51,24 @@
     .cv-contact-corp a:hover {
       color: var(--c-text-1);
     }
+    .cv-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-text-1);
+      text-decoration: none;
+      border: 1px solid var(--gl-border);
+      border-radius: 6px;
+      transition: background-color var(--t-fast) var(--ease-smooth), border-color var(--t-fast) var(--ease-smooth);
+    }
+    .cv-download-btn:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-color: var(--c-text-2);
+    }
     .cv-body-corp {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -102,7 +120,7 @@
       color: var(--c-text-1);
       font-weight: 600;
     }
-    
+
     @media (max-width: 768px) {
       .cv-body-corp {
         grid-template-columns: 1fr;
@@ -113,6 +131,12 @@
       }
       .cv-name-corp {
         font-size: 26px;
+      }
+    }
+
+    @media print {
+      .cv-download-btn {
+        display: none;
       }
     }
   </style>
@@ -152,13 +176,16 @@
     <div class="cv-header-corp">
       <h1 class="cv-name-corp">Alper Müdar</h1>
       <div class="cv-contact-corp">
-        <a href="mailto:alpermudar@gmail.com">alpermudar@gmail.com</a> • 
-        <a href="https://linkedin.com/in/Alper-Müdar" target="_blank" rel="noopener noreferrer">LinkedIn</a> • 
-        <a href="https://github.com/alpermdr" target="_blank" rel="noopener noreferrer">GitHub</a> • 
+        <a href="mailto:alpermudar@gmail.com">alpermudar@gmail.com</a> •
+        <a href="https://linkedin.com/in/Alper-Müdar" target="_blank" rel="noopener noreferrer">LinkedIn</a> •
+        <a href="https://github.com/alpermdr" target="_blank" rel="noopener noreferrer">GitHub</a> •
         <span>Antalya, Türkiye</span>
       </div>
+      <a href="Alper_Mudar_CV_ATS_HTML_Birebir.docx" download="Alper_Mudar_CV_ATS_HTML_Birebir.docx" class="cv-download-btn">
+        CV İndir (.DOCX)
+      </a>
     </div>
-    
+
     <div class="cv-body-corp">
       <div class="cv-section-corp cv-section-full">
         <h2 class="cv-title-corp">Kariyer Özeti</h2>
@@ -172,7 +199,7 @@
         <div class="cv-content-corp">
           <ul class="cv-list-corp">
             <li><strong>Zafiyet Keşfi:</strong> Linux işletim sisteminde sıfır gün (zero-day) zafiyeti tespit ederek CVE-2026-74570 kodlu zafiyeti literatüre kazandırdı.</li>
-            <li><strong>Uygulamalı Sızma Testleri:</strong> TryHackMe platformunda 74 oda (room) tamamlayarak ağ güvenliği, ayrıcalık yükseltme ve web zafiyetleri üzerine pratik yetkinlik sağladı. PortSwigger ve LabEx platformlarında aktif siber güvenlik laboratuvar çalışmaları yürütüyor.</li>
+            <li><strong>Uygulamalı Sızma Testleri:</strong> TryHackMe platformunda 74 oda (room) tamamlayarak ağ güvenliği, ayrıcalık yükseltme ve web zafiyetleri üzerine pratik yetkinlik sağladı.</li>
             <li><strong>Yarışmalar:</strong> Bayraksende CTF yarışmasına katılım gösterdi.</li>
           </ul>
         </div>
@@ -182,8 +209,8 @@
         <h2 class="cv-title-corp">Projeler</h2>
         <div class="cv-content-corp">
           <ul class="cv-list-corp">
+            <li><strong>ASLAN-4B (Hugging Face / Türkçe LLM):</strong> Türkçe odaklı olarak hazırlanan ve Hugging Face üzerinde yayınlanan 4B parametreli dil modeli.</li>
             <li><strong>Vexorph (Python):</strong> Yapay zeka (LLM) entegrasyonları ve orkestrasyonu sağlamak amacıyla geliştirilmiş kapsamlı platform.</li>
-            <li><strong>Hydra-Dragon-Antivirus-Linux:</strong> Linux sistemler için özelleştirilmiş, tehdit algılama ve sistem koruması odaklı antivirüs çözümü.</li>
             <li><strong>vscode_mcp_python (Python):</strong> Hafif ve yüksek düzeyde optimize edilmiş bir Model Context Protocol (MCP) sunucu entegrasyonu.</li>
             <li><strong>Wadidt (JavaScript):</strong> Günlük aktiviteleri takip etmek, kategorize etmek ve interaktif grafiklerle görselleştirmek için geliştirilmiş çevrimdışı (offline-ready) PWA (Progressive Web App).</li>
           </ul>
@@ -216,7 +243,6 @@
 <footer class="footer">
   <div class="footer-inner">
     <p>© 2026 Kommandant. Tüm hakları saklıdır.</p>
-
   </div>
 </footer>
 
